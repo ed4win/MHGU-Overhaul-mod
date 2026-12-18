@@ -1,0 +1,13 @@
+# Game text reference (not redistributed; see PPTC_Compat/reference/README.md)
+PPTC_Compat/reference/main_text.bin
+
+# Local script/test backups
+PPTC_Compat/backups/
+
+# Local logs / caches / OS junk
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

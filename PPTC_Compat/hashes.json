@@ -1,0 +1,190 @@
+{
+  "schema": "mhgu.pptc-compat-hashes.v1",
+  "generated_at": "2026-12-19T07:18:31",
+  "reference": {
+    "main_text.bin": {
+      "bytes": 20913644,
+      "sha256": "09ff3ff102cf7aa14c9be6be8b7fa70304ba7ab57ccd1215b17f7fb106428df0"
+    },
+    "main_base": "0x00704000",
+    "subsdk1_base": "0x02e19000"
+  },
+  "original": {
+    "subsdk1": {
+      "bytes": 24832,
+      "sha256": "7cc0b2ea3ce78a2025a388afaf4aa28201754f7845c09419bb0e5975f3761cb2"
+    },
+    "main.ips": {
+      "bytes": 22103,
+      "sha256": "8a0a029e390b2b698b120616c9932492b88b0922a2d42c35bf82b29d4de42c02"
+    },
+    "release-candidate.json": {
+      "bytes": 38053,
+      "sha256": "188d9874105235e94a4f6104afe54120f60027c7e4a60ef61ece5ab74225c88e"
+    },
+    "package-files.json": {
+      "bytes": 196490,
+      "sha256": "4614d0460b2095801afc7c49644c78635f2823751c0b34baa6f74f215771d411"
+    }
+  },
+  "compat": {
+    "subsdk1": {
+      "bytes": 24832,
+      "sha256": "4da3d314791ceb4517022be62c76a949469e9a34b12dc373edd380804d282626"
+    },
+    "main.ips": {
+      "bytes": 22341,
+      "sha256": "ded31b14e5d628324883c76d80e13d494e2f50df97b513b9c3db2c87bfb1f908"
+    },
+    "release-candidate.json": {
+      "bytes": 38053,
+      "sha256": "8b4ddbaafe4a89c69127d9b734d9b1bbdf9d644831a7932e77858996ee13b097"
+    },
+    "package-files.json": {
+      "bytes": 196490,
+      "sha256": "1deb25332ee1ce7f0416a5f3921b18fc54204ec514bad5fbc487af5c11763830"
+    }
+  },
+  "plugins": {
+    "mhgu_damage_hud.nro": {
+      "bytes": 110592,
+      "sha256": "69735aef2dfc89d00e6aa69ce8b01c28dc52aa136d595d00bce44db197acd7cb"
+    },
+    "free_transmog.nro": {
+      "bytes": 1929216,
+      "sha256": "c34650ff8d2c5278d0d84ca0e85b27b444c0b89add80622262c7f0742349f594"
+    },
+    "cheat_itembox_three_state_v2.txt": {
+      "bytes": 501,
+      "sha256": "70bf28235403d29d51db29c666c2e176d9106811e6674081c4174ac744f3900f"
+    }
+  },
+  "stubs": [
+    {
+      "name": "hud_collision",
+      "target": "0x170968",
+      "stub": "0x2e1bfc0",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "hud_damage",
+      "target": "0x9d6f8",
+      "stub": "0x2e1bfe0",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_2add4",
+      "target": "0x2add4",
+      "stub": "0x2e1c000",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_3e1208",
+      "target": "0x3e1208",
+      "stub": "0x2e1c020",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_3e0db8",
+      "target": "0x3e0db8",
+      "stub": "0x2e1b064",
+      "skipped": true,
+      "note": "已由 Overhaul 预加载（stub 0x2e1b064）"
+    },
+    {
+      "name": "ft_2899fc",
+      "target": "0x2899fc",
+      "stub": "0x2e1c040",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_28799c",
+      "target": "0x28799c",
+      "stub": "0x2e1c060",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_28a30c",
+      "target": "0x28a30c",
+      "stub": "0x2e1c080",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_283bb8",
+      "target": "0x283bb8",
+      "stub": "0x2e1c0a0",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_51bed0",
+      "target": "0x51bed0",
+      "stub": "0x2e1c0c0",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_2861f0",
+      "target": "0x2861f0",
+      "stub": "0x2e1c0e0",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_6f0c70",
+      "target": "0x6f0c70",
+      "stub": "0x2e1c100",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_55bac0",
+      "target": "0x55bac0",
+      "stub": "0x2e1c120",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_714e34",
+      "target": "0x714e34",
+      "stub": "0x2e1c140",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_713cc4",
+      "target": "0x713cc4",
+      "stub": "0x2e1c160",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_5c1fa4",
+      "target": "0x5c1fa4",
+      "stub": "0x2e1c180",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_713db8",
+      "target": "0x713db8",
+      "stub": "0x2e1c1a0",
+      "skipped": false,
+      "note": "新增"
+    },
+    {
+      "name": "ft_288d10",
+      "target": "0x288d10",
+      "stub": "0x2e1c1c0",
+      "skipped": false,
+      "note": "新增"
+    }
+  ]
+}

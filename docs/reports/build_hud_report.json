@@ -1,0 +1,31 @@
+{
+  "targets": [
+    "0x170968",
+    "0x9d6f8"
+  ],
+  "stubs": [
+    {
+      "target": "0x170968",
+      "stub_mem": "0x2e1bfc0",
+      "stub_off": "0x2fc0",
+      "w0": "0xe92d41f0",
+      "w1": "0xe24dd010"
+    },
+    {
+      "target": "0x9d6f8",
+      "stub_mem": "0x2e1bfe0",
+      "stub_off": "0x2fe0",
+      "w0": "0xe92d4bf0",
+      "w1": "0xed2d8b02"
+    }
+  ],
+  "subsdk1": {
+    "bytes": 24832,
+    "sha256": "88f672d853f2928365e4faeddaaa53b94e78e19741e98501b750875fda2b78c1",
+    "text_sha256": "a121203f18a87e5156e66efbb08754a93d8cab0178c3c5cd6a0f0aa191ea1de7"
+  },
+  "main_ips": {
+    "bytes": 22131,
+    "sha256": "057a5192aeee866d17234e99367ba263f8acc2efdfe15f7f26739e6744c2e6a6"
+  }
+}

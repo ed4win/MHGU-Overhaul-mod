@@ -1,0 +1,139 @@
+{
+  "stage": "free_transmog_pptc_preload",
+  "skipped_already_covered": [
+    "0x3e0db8"
+  ],
+  "targets": [
+    "0x2add4",
+    "0x3e1208",
+    "0x2899fc",
+    "0x28799c",
+    "0x28a30c",
+    "0x283bb8",
+    "0x51bed0",
+    "0x2861f0",
+    "0x6f0c70",
+    "0x55bac0",
+    "0x714e34",
+    "0x713cc4",
+    "0x5c1fa4",
+    "0x713db8",
+    "0x288d10"
+  ],
+  "stubs": [
+    {
+      "target": "0x2add4",
+      "stub_mem": "0x2e1c000",
+      "stub_off": "0x3000",
+      "w0": "0xe92d4010",
+      "w1": "0xe1a04000"
+    },
+    {
+      "target": "0x3e1208",
+      "stub_mem": "0x2e1c020",
+      "stub_off": "0x3020",
+      "w0": "0xe92d48f0",
+      "w1": "0xe1a07002"
+    },
+    {
+      "target": "0x2899fc",
+      "stub_mem": "0x2e1c040",
+      "stub_off": "0x3040",
+      "w0": "0xe92d4070",
+      "w1": "0xe1a05001"
+    },
+    {
+      "target": "0x28799c",
+      "stub_mem": "0x2e1c060",
+      "stub_off": "0x3060",
+      "w0": "0xe92d48f0",
+      "w1": "0xe24dd008"
+    },
+    {
+      "target": "0x28a30c",
+      "stub_mem": "0x2e1c080",
+      "stub_off": "0x3080",
+      "w0": "0xe92d4ff0",
+      "w1": "0xe24dd00c"
+    },
+    {
+      "target": "0x283bb8",
+      "stub_mem": "0x2e1c0a0",
+      "stub_off": "0x30a0",
+      "w0": "0xe92d41f0",
+      "w1": "0xe24dd008"
+    },
+    {
+      "target": "0x51bed0",
+      "stub_mem": "0x2e1c0c0",
+      "stub_off": "0x30c0",
+      "w0": "0xe92d4ff0",
+      "w1": "0xe28db01c"
+    },
+    {
+      "target": "0x2861f0",
+      "stub_mem": "0x2e1c0e0",
+      "stub_off": "0x30e0",
+      "w0": "0xe92d4ff0",
+      "w1": "0xe24ddf59"
+    },
+    {
+      "target": "0x6f0c70",
+      "stub_mem": "0x2e1c100",
+      "stub_off": "0x3100",
+      "w0": "0xe92d4800",
+      "w1": "0xe3a01001"
+    },
+    {
+      "target": "0x55bac0",
+      "stub_mem": "0x2e1c120",
+      "stub_off": "0x3120",
+      "w0": "0xe92d4070",
+      "w1": "0xe1a04003"
+    },
+    {
+      "target": "0x714e34",
+      "stub_mem": "0x2e1c140",
+      "stub_off": "0x3140",
+      "w0": "0xe92d4070",
+      "w1": "0xe24dd008"
+    },
+    {
+      "target": "0x713cc4",
+      "stub_mem": "0x2e1c160",
+      "stub_off": "0x3160",
+      "w0": "0xe92d4830",
+      "w1": "0xe1a04000"
+    },
+    {
+      "target": "0x5c1fa4",
+      "stub_mem": "0x2e1c180",
+      "stub_off": "0x3180",
+      "w0": "0xe92d4010",
+      "w1": "0xe1a04000"
+    },
+    {
+      "target": "0x713db8",
+      "stub_mem": "0x2e1c1a0",
+      "stub_off": "0x31a0",
+      "w0": "0xe92d4070",
+      "w1": "0xe1a04000"
+    },
+    {
+      "target": "0x288d10",
+      "stub_mem": "0x2e1c1c0",
+      "stub_off": "0x31c0",
+      "w0": "0xe92d4ff0",
+      "w1": "0xe24dd004"
+    }
+  ],
+  "subsdk1": {
+    "bytes": 24832,
+    "sha256": "4da3d314791ceb4517022be62c76a949469e9a34b12dc373edd380804d282626",
+    "text_sha256": "16e76bdc7138b51848275fd7f5ee93d8912569c735e14b10a515a5313c060712"
+  },
+  "main_ips": {
+    "bytes": 22341,
+    "sha256": "ded31b14e5d628324883c76d80e13d494e2f50df97b513b9c3db2c87bfb1f908"
+  }
+}
