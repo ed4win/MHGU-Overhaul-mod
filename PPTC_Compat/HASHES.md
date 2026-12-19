@@ -2,7 +2,7 @@
 
 > 本文件由 `regenerate_compat.py` 自动生成；脚本实际读取同目录 `hashes.json`。
 
-- 生成时间：`2026-12-19T07:18:31`
+- 生成时间：`2026-12-19T09:24:08`
 - 参考 main 文本：`09ff3ff102cf7aa14c9be6be8b7fa70304ba7ab57ccd1215b17f7fb106428df0`（20913644 bytes）
 
 ## 原版（`原版PPTC备份\`）
@@ -28,8 +28,10 @@
 | 文件 | 字节 | SHA-256 |
 |---|---:|---|
 | `mhgu_damage_hud.nro` | 110592 | `69735aef2dfc89d00e6aa69ce8b01c28dc52aa136d595d00bce44db197acd7cb` |
-| `free_transmog.nro` | 1929216 | `c34650ff8d2c5278d0d84ca0e85b27b444c0b89add80622262c7f0742349f594` |
+| `free_transmog.nro` | 1929216 | `8736b048998df629001be9fbf5d8be722876e66dfe67e2a812d405f91a2828ce` |
 | `cheat_itembox_three_state_v2.txt` | 501 | `70bf28235403d29d51db29c666c2e176d9106811e6674081c4174ac744f3900f` |
+
+> Free-Transmog 载荷（已打 0x3E0DB8 hook 跳过补丁）安装为 `zz_free_transmog.nro`，排在 `mhgu_runtime_probe.nro` 之后加载；其 17 个目标中 `0x3E0DB8`、`0x6F1AE8` 由 Overhaul 预加载（NS 构建不注册 0x6F1AE8 hook）；详见 `README.md`。
 
 ## 本次新增的 trampoline
 
@@ -47,6 +49,7 @@
 | `ft_51bed0` | `0x51bed0` | `0x2e1c0c0` | 新增 |
 | `ft_2861f0` | `0x2861f0` | `0x2e1c0e0` | 新增 |
 | `ft_6f0c70` | `0x6f0c70` | `0x2e1c100` | 新增 |
+| `ft_6f1ae8` | `0x6f1ae8` | `0x2e1b7a4` | 跳过：已由 Overhaul 预加载（stub 0x2e1b7a4） |
 | `ft_55bac0` | `0x55bac0` | `0x2e1c120` | 新增 |
 | `ft_714e34` | `0x714e34` | `0x2e1c140` | 新增 |
 | `ft_713cc4` | `0x713cc4` | `0x2e1c160` | 新增 |

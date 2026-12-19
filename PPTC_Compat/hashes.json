@@ -1,6 +1,6 @@
 {
   "schema": "mhgu.pptc-compat-hashes.v1",
-  "generated_at": "2026-12-19T07:18:31",
+  "generated_at": "2026-12-19T09:24:08",
   "reference": {
     "main_text.bin": {
       "bytes": 20913644,
@@ -52,7 +52,7 @@
     },
     "free_transmog.nro": {
       "bytes": 1929216,
-      "sha256": "c34650ff8d2c5278d0d84ca0e85b27b444c0b89add80622262c7f0742349f594"
+      "sha256": "8736b048998df629001be9fbf5d8be722876e66dfe67e2a812d405f91a2828ce"
     },
     "cheat_itembox_three_state_v2.txt": {
       "bytes": 501,
@@ -143,6 +143,13 @@
       "stub": "0x2e1c100",
       "skipped": false,
       "note": "新增"
+    },
+    {
+      "name": "ft_6f1ae8",
+      "target": "0x6f1ae8",
+      "stub": "0x2e1b7a4",
+      "skipped": true,
+      "note": "已由 Overhaul 预加载（stub 0x2e1b7a4）"
     },
     {
       "name": "ft_55bac0",

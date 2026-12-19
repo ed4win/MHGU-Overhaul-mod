@@ -29,10 +29,10 @@
 
 ## 4. MHGU-Free-Transmog（NS 版插件与配套金手指）
 
-- 仓库：<https://github.com/Akumi-xu/MHGU-Free-Transmog>（脚本/源码为 v1.11.0-Recomp；NS 版安装包为 16 个 Hook 的较早构建，来自“自由幻化NS版本 附带新道具箱金手指”）。
+- 仓库：<https://github.com/Akumi-xu/MHGU-Free-Transmog>（脚本/源码为 v1.11.0-Recomp；NS 版安装包为较早构建，来自“自由幻化NS版本 附带新道具箱金手指”）。
 - 许可证：MulanPSL-2.0；副本见 `licenses/MulanPSL-2.0.txt`。
 - 本仓库包含：
-  - `PPTC_Compat\compat_payload\free_transmog.nro`（未修改的 NS 包二进制，1,929,216 字节）
+  - `PPTC_Compat\compat_payload\free_transmog.nro`（NS 包二进制的兼容补丁版，1,929,216 字节；在文件偏移 `0xF490` 将注册 `0x3E0DB8` hook 的 `bl 0x230e8` 改为 NOP，避免破坏 Overhaul 的 `MHGU_ITEM_A` 角色绑定/扩展加工屋；其余 Hook 不变。原始未补丁 NRO 的 SHA-256 为 `c34650ff…42349f594`，补丁版为 `8736b048…5f91a2828ce`）
   - `PPTC_Compat\compat_payload\cheat_itembox_three_state_v2.txt`（NS 包附带的道具箱三态金手指）
 - 权利归 Akumi-xu 及 Free-Transmog 贡献者所有；使用与再分发请遵守 MulanPSL-2.0 及原项目要求。
 

@@ -51,7 +51,15 @@ PATHS = {
     "package-files.json": ROOT / "package-files.json",
 }
 HUD_PATH = PLUGINS_DIR / "mhgu_damage_hud.nro"
-FREE_PATH = PLUGINS_DIR / "free_transmog.nro"
+# Free-Transmog must load after mhgu_runtime_probe.nro; see README "0x3E0DB8 冲突".
+# Its patched NRO also skips the 0x3e0db8 hook so Overhaul's character observer
+# sees the original caller and its native smithy UI ("装备扩孔"/"工具升级") works.
+FREE_PATH = PLUGINS_DIR / "zz_free_transmog.nro"
+FREE_LEGACY_PATHS = [
+    PLUGINS_DIR / "free_transmog.nro",
+    PLUGINS_DIR / "free_transmog.nro.off",
+    PLUGINS_DIR / "zz_free_transmog.nro.off",
+]
 CHEAT_PATH = CHEATS_DIR / "FB08F1D20FD1204F.txt"
 ENABLED_PATH = CHEATS_DIR / "enabled.txt"
 BUILD_PATH = ROOT / "BUILD.json"
@@ -69,8 +77,10 @@ HUD_TARGETS = [
     ("hud_collision", 0x170968, (0xE92D41F0, 0xE24DD010)),
     ("hud_damage", 0x9D6F8, (0xE92D4BF0, 0xED2D8B02)),
 ]
-# Free-Transmog NS package hook targets (all 16 forge_hook_create targets).
-# 0x3e0db8 is normally already preloaded by Overhaul and is skipped dynamically.
+# Free-Transmog NS package hook targets (all 17 hook targets referenced by forge_onInit).
+# 0x3e0db8 and 0x6f1ae8 are normally already preloaded by Overhaul and are skipped
+# dynamically. The NS build itself does not register its 0x6f1ae8 hook; the
+# 0x3e0db8 hook is removed by our compatibility patch (see README).
 FT_TARGETS = [
     ("ft_2add4", 0x2ADD4, (0xE92D4010, 0xE1A04000)),
     ("ft_3e1208", 0x3E1208, (0xE92D48F0, 0xE1A07002)),
@@ -82,6 +92,7 @@ FT_TARGETS = [
     ("ft_51bed0", 0x51BED0, (0xE92D4FF0, 0xE28DB01C)),
     ("ft_2861f0", 0x2861F0, (0xE92D4FF0, 0xE24DDF59)),
     ("ft_6f0c70", 0x6F0C70, (0xE92D4800, 0xE3A01001)),
+    ("ft_6f1ae8", 0x6F1AE8, (0xE92D41F0, 0xE24DD018)),
     ("ft_55bac0", 0x55BAC0, (0xE92D4070, 0xE1A04003)),
     ("ft_714e34", 0x714E34, (0xE92D4070, 0xE24DD008)),
     ("ft_713cc4", 0x713CC4, (0xE92D4830, 0xE1A04000)),
@@ -263,7 +274,7 @@ def write_original_backup(orig_files: dict, stubs=None):
         "",
         "注意：",
         "- 这里只备份了上述 4 个 Overhaul PPTC 相关文件，不是整个 MHGU-Overhaul 目录。",
-        "- 还原脚本只写回这 4 个文件，不会改动 mhgu_damage_hud.nro、free_transmog.nro 或 cheats。",
+        "- 还原脚本只写回这 4 个文件，不会改动 mhgu_damage_hud.nro、zz_free_transmog.nro 或 cheats。",
         "- 请勿直接删除本目录；还原脚本与重新生成脚本依赖它。",
         "",
     ]
@@ -308,6 +319,9 @@ def write_hashes_md(h: dict):
     for name, e in h["plugins"].items():
         lines.append(f"| `{name}` | {e['bytes']} | `{e['sha256']}` |")
     lines += [
+        "",
+        "> Free-Transmog 载荷（已打 0x3E0DB8 hook 跳过补丁）安装为 `zz_free_transmog.nro`，"
+        "排在 `mhgu_runtime_probe.nro` 之后加载；其 17 个目标中 `0x3E0DB8`、`0x6F1AE8` 由 Overhaul 预加载（NS 构建不注册 0x6F1AE8 hook）；详见 `README.md`。",
         "",
         "## 本次新增的 trampoline",
         "",
@@ -607,7 +621,7 @@ def main(argv=None):
         shutil.copytree(ORIG_BACKUP, backup_dir / "previous_original_backup")
     if PAYLOAD.is_dir():
         shutil.copytree(PAYLOAD, backup_dir / "previous_compat_payload")
-    for p in (HUD_PATH, FREE_PATH, CHEAT_PATH, ENABLED_PATH):
+    for p in (HUD_PATH, FREE_PATH, *FREE_LEGACY_PATHS, CHEAT_PATH, ENABLED_PATH):
         if p.is_file():
             (backup_dir / "current_plugins").mkdir(exist_ok=True)
             if p == CHEAT_PATH:
@@ -667,6 +681,10 @@ def main(argv=None):
         dest.write_bytes(data)
     HUD_PATH.write_bytes((PAYLOAD / "mhgu_damage_hud.nro").read_bytes())
     FREE_PATH.write_bytes((PAYLOAD / "free_transmog.nro").read_bytes())
+    for legacy in FREE_LEGACY_PATHS:
+        if legacy.is_file():
+            legacy.unlink()
+            print(f"已移除旧加载名: {legacy.name}（Free-Transmog 统一使用 {FREE_PATH.name}）")
 
     if not args.no_cheat:
         block = (PAYLOAD / "cheat_itembox_three_state_v2.txt").read_text(encoding="utf-8").strip()
@@ -692,6 +710,8 @@ def main(argv=None):
             die(f"部署后校验失败: {name}")
     if sha_file(HUD_PATH) != plugins["mhgu_damage_hud.nro"]["sha256"] or sha_file(FREE_PATH) != plugins["free_transmog.nro"]["sha256"]:
         die("部署后插件校验失败")
+    if any(p.exists() for p in FREE_LEGACY_PATHS):
+        die("旧加载名的 Free-Transmog NRO 未清理干净")
 
     print("\n=== 完成：已针对当前 Overhaul 重新生成并应用 PPTC 兼容 ===")
     print(f"新 subsdk1:   {new_sub_hash}")

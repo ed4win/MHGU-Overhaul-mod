@@ -2,14 +2,14 @@
 
 # Free-Transmog NS 版 PPTC 预加载兼容说明
 
-日期：2026-12-19
+日期：2026-12-19（2026-12-19 09:xx 追加 0x3E0DB8/加工屋冲突修复）
 
 ## 结论
 
 可以，用和 HUD 完全相同的方式即可：
 
-- Free-Transmog 的 NS 版安装包使用 `mhgu-forge 1.5.0` 的 `forge_hook_create`，其 `forge_onInit` 中共有 **16 个 main 文本 Hook 目标**。
-- 其中 `0x3E0DB8` 已由 Overhaul 原始预加载表覆盖，因此本次只需新增 **15 个 trampoline**。
+- Free-Transmog 的 NS 版安装包使用 `mhgu-forge 1.5.0` 的 `forge_hook_create`，`forge_onInit` 实际引用 **17 个 main 文本 Hook 目标**；其中 `0x3E0DB8`、`0x6F1AE8` 已由 Overhaul 原始预加载表覆盖。NS 构建在 `0x6F1AE8` 处只做兼容性探测、没有注册安装调用；本次真正新增 **15 个 trampoline**。
+- **2026-12-19 追加修正**：只做 PPTC trampoline 还不够。Free-Transmog 在 `0x3E0DB8` 的 `load_character` Hook 会改变 Overhaul `MHGU_ITEM_A` 观察到的调用者地址，导致 Overhaul 扩展加工屋 6 行菜单（含 **装备扩孔**、**工具升级**）不出现。现已对 Free-Transmog NRO 打单指令补丁跳过该 Hook，并以 `zz_free_transmog.nro` 在 `mhgu_runtime_probe.nro` 之后加载；详见第 10 节。
 - 新增后，在 PPTC 开启、缓存已加载/重建的情况下，Free-Transmog 的道具箱外观菜单已实际打开，并完成「选择外观 → 应用 → 保存」流程；同时 HUD 仍正常加载。
 - 日志中的 `[free_transmog] compatibility checks reported mismatches; chaining anyway` 是入口被改成 trampoline 后的预期提示；插件仍继续安装全部 Hook，并正常打开菜单。
 
@@ -20,9 +20,9 @@
   - 1,929,216 字节，SHA-256 `c34650ff8d2c5278d0d84ca0e85b27b444c0b89add80622262c7f0742349f594`
   - 编译时使用 mhgu-forge 1.5.0，`forge_onInit` 内有 16 次 `forge_hook_create` 调用。
   - 对应 NS 版的「仅道具箱外观」集成版本，带俄/log「native smithy and item box appearance hooks ready」。
-- 这 16 个目标是从 NS 二进制中反汇编确认的，而不是直接照搬 Recomp 源码的 Hook 列表。
+- 这 16 个已注册/预加载目标是从 NS 二进制中反汇编确认的；另外 `0x6F1AE8` 也在 `forge_onInit` 的兼容性探测中被引用（Overhaul 已预加载该入口，NS 构建本身不注册它的 Hook，见第 10 节），所以总目标数为 17。
 
-## Free-Transmog 的 16 个 Hook 目标与本次新增的 15 个 stub
+## Free-Transmog 的 Hook 目标与本次新增的 15 个 stub
 
 `0x3E0DB8` 已在 Overhaul 原始预加载表中，跳过；其余 15 个追加到 `subsdk1` 当前可用空间 `0x3000` 起：
 
@@ -44,7 +44,7 @@
 | `0x713DB8` | `0x02E1C1A0` | `0x31A0` | `E92D4070 E1A04000` |
 | `0x288D10` | `0x02E1C1C0` | `0x31C0` | `E92D4FF0 E24DD004` |
 
-> 注：早期分析中曾把 init 函数内的一个寄存器目标误记为 `base+0`；这次按 `forge_onInit` 实际寄存器计算，确认 16 个目标中包含 `0x2ADD4`，不包含 `0x3E0DB8` 之外的其他重复项。
+> 注：早期分析中曾把 init 函数内的一个寄存器目标误记为 `base+0`；按 `forge_onInit` 实际寄存器计算，17 个引用目标中包含 `0x2ADD4`。其中 `0x3E0DB8`、`0x6F1AE8` 已由 Overhaul 预加载；NS 构建在 `0x6F1AE8` 处没有安装调用，因此实际新增 15 个 stub。第 10 节说明为什么还需要跳过 `0x3E0DB8` 的 `load_character` Hook。
 
 每个 stub 仍采用 Overhaul 原生格式：
 
@@ -138,6 +138,54 @@ ldr pc, [pc, #-4]
 ## 注意
 
 - `lifesteal.ini` 已还原为原值 `log = false`。
+
+## 10. 2026-12-19 追加修复：Free-Transmog 导致 Overhaul 加工屋「装备扩孔/工具升级」丢失
+
+### 现象
+
+- 启用 Free-Transmog 时，Overhaul 加工屋只有原版 4 行：生产武器 / 生产防具 / 装备强化 / 装饰品。
+- 禁用（改名）Free-Transmog 后，恢复 6 行：上述 4 行 + **装备扩孔** + **工具升级**。
+- 截图对比：`docs/evidence/smithy_ft_on_only4rows.png`（启用 FT，4 行）与 `docs/evidence/smithy_normal_6rows.png`（禁用 FT，6 行）。
+
+### 根因
+
+- Overhaul 的 `mhgu_runtime_probe.nro` 中 `MHGU_ITEM_A` 在 `main+0x3E0DB8` 上安装 `character` 观察 Hook，并检查调用者 `lr == main+0x3E25A8`（`restore_caller_offset=0x3E25A8`）。
+- Free-Transmog 的 `load_character` Hook（`slots.rs`，`#[forge::hook(offset = 0x3e_0db8)]`）也挂在入口 `0x3E0DB8`。
+- 只调整加载顺序（FT 改名 `zz_free_transmog.nro` 排在 runtime_probe 之后）后：
+  - `MHGU_ITEM_A` 的 11 个挂点都能安装（修复了之前 `0x3E0DB8 unavailable entry=0x3e0db8 phase=prewrite` 和 `read_request`/`read_worker` 缺失）；
+  - 但经过 FT detour 再进入 Overhaul hook 时，`lr` 变成 FT 的动态 detour 地址；Overhaul 记录 `character_non_restore_caller`（actor=0 / slot=-1），不再完成角色绑定，`native_smith_entry_ready rows=6` 不触发 → 扩展加工屋菜单不出现。
+  - 禁用 FT 时该事件是 `character_box_equal_not_save`（caller=0x3E25A8，actor=6，slot=1），`native_smith_entry_ready ok=true rows=6` 正常。
+
+### 修复内容
+
+1. Free-Transmog NS NRO 的 `forge_onInit` 实际有 17 个 Hook 目标；`0x6F1AE8` 在 NS 构建中只做兼容性探测、没有调用安装（该入口由 Overhaul 预加载）。
+2. 对原始 `free_transmog.nro`（SHA-256 `c34650ff…42349f594`）做单指令补丁：
+   - 文件偏移 `0xF490`：`bl 0x230e8`（`14 4f 00 eb`）→ NOP（`00 00 a0 e1`）；
+   - 该调用是 `forge_onInit` 中注册 `0x3E0DB8` 的 `load_character` Hook；
+   - `0x3E1208` 的 `copy_saved_equipment` Hook、`0x3E0DB8` 兼容性探测及其余全部 Hook 保持不变；
+   - 补丁后 SHA-256：`8736b048998df629001be9fbf5d8be722876e66dfe67e2a812d405f91a2828ce`；
+   - 复现脚本：`PPTC_Compat\patch_free_transmog_no_3e0db8.py`。
+3. 安装名统一为 `zz_free_transmog.nro`（排在 `mhgu_runtime_probe.nro` 之后）；`apply_compat.ps1` / `regenerate_compat.py` 会清理旧 `free_transmog.nro`、`free_transmog.nro.off`、`zz_free_transmog.nro.off`。
+4. `compat_payload\free_transmog.nro`、`hashes.json`、`SHA256SUMS.txt`、`HASHES.md` 已更新为补丁版。
+
+### 验证（run `20261219T011223777266Z-085e47d8`，PPTC 开启、缓存加载）
+
+- 插件：`zz_free_transmog.nro` 正常加载，`[free_transmog] native smithy and item box appearance hooks ready`。
+- Overhaul：
+  - `MHGU_ITEM_A` 11 个挂点全部安装；
+  - `MHGU_ITEM_A event ... entry=0x3e0db8 caller=0x3e25a8 ... action=character_box_equal_not_save ... actor=6 ... slot=1`；
+  - `MHGU_WORKSHOP boot=... event=native_smith_entry_ready ok=true ... rows=6`；
+  - `MHGU_WORKSHOP ... event=native_ui_opened service=expansion`。
+- Free-Transmog：
+  - `loaded appearance profile 6 for save slot 2`（仍自动加载）；
+  - `opened native item box appearance menu`、`saved category 13 selection 32831` 正常。
+- 之前用户实机已确认修复后 6 行菜单恢复（含 `装备扩孔`）。
+- 说明：退出游戏时仍可能出现 Ryujinx 1.3.3 的 `MapViewOfFile3`（发生在 `TerminationRequested` 之后，NRO 卸载阶段），与本冲突无关。
+
+### 副作用
+
+- 被跳过的是 Free-Transmog 在 `0x3E0DB8` 的 `load_character` 后置逻辑（旧存档归属迁移标记 + 角色加载后立即 `load_for`/`load palico`）。
+- 实测角色加载后外观配置仍被加载（`loaded appearance profile 6` 在进入加工屋/道具箱前发生），道具箱外观菜单可正常保存；如果后续版本发现某些旧存档迁移或随从外观自动加载缺失，应把该逻辑迁移到其它 Hook，而不是重新挂回 `0x3E0DB8`。
 
 ## 一键工具与迁移（2026-12-19 追加）
 

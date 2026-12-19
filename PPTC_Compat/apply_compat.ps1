@@ -20,6 +20,12 @@ $SubPath = Join-Path $Exefs 'subsdk1'
 $RcPath = Join-Path $Root 'host\release-candidate.json'
 $PfPath = Join-Path $Root 'package-files.json'
 $CheatName = '道具箱 按住L=装备箱 按住R=随从装备箱 不按=原版道具箱 v2'
+# Free-Transmog 必须排在 mhgu_runtime_probe.nro 之后加载：
+# runtime_probe 的 MHGU_ITEM_A 会先安装 0x3e0db8(character) / 0x8776fc(read_request) /
+# 0x8778cc(read_worker) 等挂点；若 Free-Transmog 先加载并先挂钩 0x3e0db8，
+# MHGU_ITEM_A 的 prewrite 检查会失败并退出，导致道具箱相关 Overhaul 功能失效。
+$FtInstallName = 'zz_free_transmog.nro'
+$FtLegacyNames = @('free_transmog.nro', 'free_transmog.nro.off', 'zz_free_transmog.nro.off')
 
 # 从 hashes.json 读取当前原版/兼容版/插件哈希（由 regenerate_compat.py 自动维护）
 $HashesPath = Join-Path $ToolDir 'hashes.json'
@@ -111,6 +117,8 @@ Backup-File $RcPath 'release-candidate.json'
 Backup-File $PfPath 'package-files.json'
 Backup-File (Join-Path $Plugins 'mhgu_damage_hud.nro') 'mhgu_damage_hud.before.nro'
 Backup-File (Join-Path $Plugins 'free_transmog.nro') 'free_transmog.before.nro'
+Backup-File (Join-Path $Plugins 'zz_free_transmog.nro') 'zz_free_transmog.before.nro'
+Backup-File (Join-Path $Plugins 'free_transmog.nro.off') 'free_transmog.off.before.nro'
 Backup-File (Join-Path $Cheats 'FB08F1D20FD1204F.txt') 'cheat.before.txt'
 Backup-File (Join-Path $Cheats 'enabled.txt') 'enabled.before.txt'
 Write-Host "已备份当前文件到: $BackupDir"
@@ -120,8 +128,16 @@ Copy-Verified (Join-Path $Payload 'main.ips') $IpsPath $Compat.ips 'main IPS'
 Copy-Verified (Join-Path $Payload 'release-candidate.json') $RcPath $Compat.rc 'host\release-candidate.json'
 Copy-Verified (Join-Path $Payload 'package-files.json') $PfPath $Compat.pf 'package-files.json'
 Copy-Verified (Join-Path $Payload 'mhgu_damage_hud.nro') (Join-Path $Plugins 'mhgu_damage_hud.nro') $PayloadHashes['mhgu_damage_hud.nro'] 'mhgu_damage_hud.nro'
-Copy-Verified (Join-Path $Payload 'free_transmog.nro') (Join-Path $Plugins 'free_transmog.nro') $PayloadHashes['free_transmog.nro'] 'free_transmog.nro'
-Write-Host '已部署：subsdk1、main IPS、两个校验清单、HUD 兼容 NRO、Free-Transmog NRO。'
+$ftDest = Join-Path $Plugins $FtInstallName
+Copy-Verified (Join-Path $Payload 'free_transmog.nro') $ftDest $PayloadHashes['free_transmog.nro'] "Free-Transmog NRO（$FtInstallName）"
+foreach ($legacyName in $FtLegacyNames) {
+    $legacyPath = Join-Path $Plugins $legacyName
+    if (Test-Path -LiteralPath $legacyPath -PathType Leaf) {
+        Remove-Item -LiteralPath $legacyPath -Force
+        Write-Host "已移除旧加载名: $legacyName（Free-Transmog 统一使用 $FtInstallName）"
+    }
+}
+Write-Host "已部署：subsdk1、main IPS、两个校验清单、HUD 兼容 NRO、Free-Transmog NRO（安装名 $FtInstallName，排在 runtime_probe 之后）。"
 
 if (-not $NoCheat) {
     $cheatFile = Join-Path $Cheats 'FB08F1D20FD1204F.txt'

@@ -1,0 +1,59 @@
+=== run 20261219T011223777266Z-085e47d8 ===
+[INFO] Loading plugin app:/nativeNX/plugins/mhgu_damage_hud.nro
+[INFO] Loading plugin app:/nativeNX/plugins/mhgu_runtime_probe.nro
+[INFO] Loading plugin app:/nativeNX/plugins/mhgu_target_health_display.nro
+[INFO] Loading plugin app:/nativeNX/plugins/sharpness_hud_docked.nro
+[INFO] Loading plugin app:/nativeNX/plugins/zz_free_transmog.nro
+[INFO] MHGU_ITEM_A installed entry=0x199ae4 name=sort trampoline=0x2e1a104 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x194230 name=deco trampoline=0x2e1a024 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x1943d4 name=set trampoline=0x2e1a044 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x194408 name=clear trampoline=0x2e1a064 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x19443c name=query trampoline=0x2e1a084 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x194460 name=reset trampoline=0x2e1a0a4 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x6fcfe4 name=material trampoline=0x2e1b804 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x744370 name=enumerate trampoline=0x2e1ba64 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x8776fc name=read_request trampoline=0x2e1bb04 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x8778cc name=read_worker trampoline=0x2e1bb24 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x3e0db8 name=character trampoline=0x2e1b064 overwrite=8 mode=ARM runtime_verified=false
+[INFO] [free_transmog] compatibility checks reported mismatches; chaining anyway
+[INFO] [free_transmog] found 1 optional model archives
+[INFO] [free_transmog] native smithy and item box appearance hooks ready
+[INFO] [free_transmog] SD storage mounted as ft: (code 0x00000000)
+[INFO] [free_transmog] loaded appearance profile 6 for save slot 2
+[INFO] MHGU_ITEM_A event tick=1027887267 seq=20 entry=0x3e0db8 caller=0x3e25a8 object=0x50ca2090 id=1 raw=0x3064ec action=character_box_equal_not_save thread=46 trc=0 actor=6 epoch=6 slot=1 permission=separate_item_control
+[INFO] MHGU_WORKSHOP boot=158866857 event=native_smith_entry_ready ok=true ui=1209073760 rows=6 transaction_write=false
+[INFO] MHGU_WORKSHOP boot=158866857 event=native_ui_opened service=expansion ui=1209073760 transaction_write=false
+[INFO] [free_transmog] opened native item box appearance menu
+[INFO] [free_transmog] write: savedata:/free_transmog_2.b ok (56 bytes)
+[INFO] [free_transmog] saved category 13 selection 32831 in save slot 2
+
+=== run 20261219T011520600695Z-87ac98b8 ===
+[INFO] Loading plugin app:/nativeNX/plugins/mhgu_damage_hud.nro
+[INFO] Loading plugin app:/nativeNX/plugins/mhgu_runtime_probe.nro
+[INFO] Loading plugin app:/nativeNX/plugins/mhgu_target_health_display.nro
+[INFO] Loading plugin app:/nativeNX/plugins/sharpness_hud_docked.nro
+[INFO] Loading plugin app:/nativeNX/plugins/zz_free_transmog.nro
+[INFO] MHGU_ITEM_A installed entry=0x199ae4 name=sort trampoline=0x2e1a104 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x194230 name=deco trampoline=0x2e1a024 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x1943d4 name=set trampoline=0x2e1a044 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x194408 name=clear trampoline=0x2e1a064 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x19443c name=query trampoline=0x2e1a084 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x194460 name=reset trampoline=0x2e1a0a4 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x6fcfe4 name=material trampoline=0x2e1b804 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x744370 name=enumerate trampoline=0x2e1ba64 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x8776fc name=read_request trampoline=0x2e1bb04 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x8778cc name=read_worker trampoline=0x2e1bb24 overwrite=8 mode=ARM runtime_verified=false
+[INFO] MHGU_ITEM_A installed entry=0x3e0db8 name=character trampoline=0x2e1b064 overwrite=8 mode=ARM runtime_verified=false
+[INFO] [free_transmog] compatibility checks reported mismatches; chaining anyway
+[INFO] [free_transmog] found 1 optional model archives
+[INFO] [free_transmog] native smithy and item box appearance hooks ready
+[INFO] [free_transmog] SD storage mounted as ft: (code 0x00000000)
+[INFO] [free_transmog] loaded appearance profile 7 for save slot 2
+[INFO] MHGU_ITEM_A event tick=423353642 seq=20 entry=0x3e0db8 caller=0x3e25a8 object=0x50ca2090 id=1 raw=0x3064ec action=character_box_equal_not_save thread=46 trc=0 actor=6 epoch=6 slot=1 permission=separate_item_control
+[INFO] MHGU_WORKSHOP boot=167094343 number=1 event=waiting_for_ack native_calls=2
+[INFO] MHGU_WORKSHOP boot=167094343 number=1 event=ack_resumed native_calls=2 replay=false
+[INFO] MHGU_WORKSHOP boot=167094343 event=native_smith_entry_ready ok=true ui=1208307120 rows=6 transaction_write=false
+[INFO] MHGU_WORKSHOP boot=167094343 event=native_ui_opened service=expansion ui=1208307120 transaction_write=false
+[INFO] MHGU_ITEM_A event tick=5979649595 seq=28 entry=0x3e0db8 caller=0x3e25a8 object=0x50ca2090 id=1 raw=0x3064ec action=character_box_equal_not_save thread=46 trc=0 actor=9 epoch=9 slot=1 permission=separate_item_control
+[INFO] MHGU_WORKSHOP boot=167094343 event=native_smith_entry_ready ok=true ui=1208173248 rows=6 transaction_write=false
+
