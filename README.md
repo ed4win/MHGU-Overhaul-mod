@@ -106,7 +106,7 @@
 
 - 启用 Free-Transmog 时，Overhaul 加工屋只显示原版 4 行（生产武器 / 生产防具 / 装备强化 / 装饰品），缺少 Overhaul 扩展的 **装备扩孔** 与 **工具升级**。
 - 把 Free-Transmog 改名禁用后，6 行菜单恢复。
-- 对比截图：`docs/evidence/smithy_ft_on_only4rows.png`（启用 FT，仅 4 行）与 `docs/evidence/smithy_normal_6rows.png`（禁用 FT，6 行）。
+- 对比截图：`docs/evidence/smithy_ft_on_only4rows.png`（启用 FT，仅 4 行）、`docs/evidence/smithy_normal_6rows.png`（禁用 FT，6 行）与 `docs/evidence/smithy_patched_ft_6rows.webp`（补丁后 FT 仍启用，6 行恢复）。
 
 ### 根因
 
@@ -174,6 +174,8 @@
 - `docs/evidence/run2_ft_menu_weapon_9of10_cached.webp` — PPTC 缓存后 Free-Transmog 菜单
 - `docs/evidence/smithy_ft_on_only4rows.png` — 修复前：启用 Free-Transmog 时加工屋只有 4 行（缺装备扩孔/工具升级）
 - `docs/evidence/smithy_normal_6rows.png` — 正常 6 行加工屋（禁用 Free-Transmog）
+- `docs/evidence/smithy_patched_ft_6rows.webp` — 修复后：启用补丁版 Free-Transmog，加工屋恢复 6 行（含装备扩孔/工具升级）
+- `docs/evidence/smithy_patched_ft_6rows_log.txt` — 修复后实机日志（rows=6、native_ui_opened、FT 菜单保存成功）
 
 ## 许可与声明
 

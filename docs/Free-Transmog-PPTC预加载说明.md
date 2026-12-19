@@ -145,7 +145,7 @@ ldr pc, [pc, #-4]
 
 - 启用 Free-Transmog 时，Overhaul 加工屋只有原版 4 行：生产武器 / 生产防具 / 装备强化 / 装饰品。
 - 禁用（改名）Free-Transmog 后，恢复 6 行：上述 4 行 + **装备扩孔** + **工具升级**。
-- 截图对比：`docs/evidence/smithy_ft_on_only4rows.png`（启用 FT，4 行）与 `docs/evidence/smithy_normal_6rows.png`（禁用 FT，6 行）。
+- 截图对比：`docs/evidence/smithy_ft_on_only4rows.png`（启用 FT，4 行）、`docs/evidence/smithy_normal_6rows.png`（禁用 FT，6 行）与 `docs/evidence/smithy_patched_ft_6rows.webp`（补丁后 FT 仍启用，6 行恢复）。
 
 ### 根因
 

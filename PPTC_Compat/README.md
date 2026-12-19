@@ -158,7 +158,7 @@ MHGU-Overhaul\
 - `MHGU_ITEM_A` 11 个挂点全部安装；`0x3e0db8` 事件恢复为 `character_box_equal_not_save`（caller=0x3e25a8，actor=6，slot=1）。
 - `MHGU_WORKSHOP event=native_smith_entry_ready ok=true ... rows=6` → `native_ui_opened service=expansion`：6 行扩展加工屋菜单（含 **装备扩孔**、**工具升级**）正常打开。
 - Free-Transmog 道具箱外观菜单仍可打开并保存（`opened native item box appearance menu`、`saved category 13 selection 32831`）；`loaded appearance profile 6` 仍自动发生。
-- 截图证据：`docs/evidence/smithy_ft_on_only4rows.png`（修复前）、`docs/evidence/smithy_normal_6rows.png`（6 行正常）、`docs/evidence/smithy_patched_ft_6rows_log.txt`（补丁后 FT 启用时）。
+- 截图证据：`docs/evidence/smithy_ft_on_only4rows.png`（修复前）、`docs/evidence/smithy_normal_6rows.png`（6 行正常）、`docs/evidence/smithy_patched_ft_6rows.webp`（补丁后 FT 启用时 6 行恢复）与 `docs/evidence/smithy_patched_ft_6rows_log.txt`（对应日志）。
 
 **副作用/说明**：
 
